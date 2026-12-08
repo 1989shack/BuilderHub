@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create a Project | BuilderHub</title>
+
+    <link rel="stylesheet" href="../public/css/styles.css">
+
+    <script src="../data/projects.js" defer></script>
+    <script src="../public/js/projects.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="home.html" class="logo">
+            Builder<span>Hub</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mainNavigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="main-navigation" id="mainNavigation">
+            <a href="home.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="builders.html">Builders</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<main class="bh-create-section">
+
+    <div class="container bh-create-container">
+
+        <a href="projects.html" class="text-link">
+            ← Back to Projects
+        </a>
+
+        <div class="section-heading">
+            <span class="eyebrow">CREATE AN OPPORTUNITY</span>
+            <h1>Post a Project</h1>
+            <p>
+                Complete the four steps below to prepare
+                your project listing.
+            </p>
+        </div>
+
+
+        <!-- STEP INDICATOR -->
+
+        <div class="bh-step-indicator" id="stepIndicator">
+
+            <div class="bh-step active" data-step-indicator="1">
+                <span>1</span>
+                <small>Basics</small>
+            </div>
+
+            <div class="bh-step" data-step-indicator="2">
+                <span>2</span>
+                <small>Location</small>
+            </div>
+
+            <div class="bh-step" data-step-indicator="3">
+                <span>3</span>
+                <small>Budget</small>
+            </div>
+
+            <div class="bh-step" data-step-indicator="4">
+                <span>4</span>
+                <small>Review</small>
+            </div>
+
+        </div>
+
+
+        <form id="projectCreateForm" novalidate>
+
+            <!-- STEP 1 -->
+
+            <section class="bh-form-step active" data-step="1">
+
+                <h2>Step 1 — Project Basics</h2>
+
+                <p class="bh-form-intro">
+                    Tell us what your project is about.
+                </p>
+
+                <div class="bh-form-field">
+                    <label for="projectTitle">Project title *</label>
+                    <input
+                        type="text"
+                        id="projectTitle"
+                        name="title"
+                        maxlength="100"
+                        required
+                        placeholder="Example: Residential House Construction">
+                </div>
+
+                <div class="bh-form-grid">
+
+                    <div class="bh-form-field">
+                        <label for="projectCategory">Category *</label>
+                        <select id="projectCategory" name="category" required>
+                            <option value="">Select category</option>
+                            <option value="Construction">Construction</option>
+                            <option value="Renovation">Renovation</option>
+                            <option value="Infrastructure">Infrastructure</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Plumbing">Plumbing</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="bh-form-field">
+                        <label for="projectType">Project type *</label>
+                        <select id="projectType" name="projectType" required>
+                            <option value="">Select type</option>
+                            <option value="Residential">Residential</option>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Community">Community</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="bh-form-field">
+                    <label for="projectDescription">
+                        Project description *
+                    </label>
+
+                    <textarea
+                        id="projectDescription"
+                        name="description"
+                        rows="6"
+                        maxlength="2000"
+                        required
+                        placeholder="Describe the project, objectives and work involved.">
+                    </textarea>
+                </div>
+
+            </section>
+
+
+            <!-- STEP 2 -->
+
+            <section class="bh-form-step" data-step="2">
+
+                <h2>Step 2 — Location and Timeline</h2>
+
+                <p class="bh-form-intro">
+                    Tell potential builders where and when
+                    the project will take place.
+                </p>
+
+                <div class="bh-form-field">
+                    <label for="projectLocation">Project location *</label>
+                    <input
+                        type="text"
+                        id="projectLocation"
+                        name="location"
+                        required
+                        maxlength="120"
+                        placeholder="Example: Monrovia, Liberia">
+                </div>
+
+                <div class="bh-form-grid">
+
+                    <div class="bh-form-field">
+                        <label for="projectStartDate">
+                            Expected start date *
+                        </label>
+
+                        <input
+                            type="date"
+                            id="projectStartDate"
+                            name="startDate"
+                            required>
+                    </div>
+
+                    <div class="bh-form-field">
+                        <label for="projectDuration">
+                            Expected duration *
+                        </label>
+
+                        <select
+                            id="projectDuration"
+                            name="duration"
+                            required>
+
+                            <option value="">Select duration</option>
+                            <option value="Less than 1 month">Less than 1 month</option>
+                            <option value="1–3 months">1–3 months</option>
+                            <option value="3–6 months">3–6 months</option>
+                            <option value="6–12 months">6–12 months</option>
+                            <option value="More than 12 months">More than 12 months</option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- STEP 3 -->
+
+            <section class="bh-form-step" data-step="3">
+
+                <h2>Step 3 — Budget and Requirements</h2>
+
+                <p class="bh-form-intro">
+                    Provide the estimated budget and
+                    skills needed for the project.
+                </p>
+
+                <div class="bh-form-grid">
+
+                    <div class="bh-form-field">
+                        <label for="projectBudget">
+                            Estimated budget (USD) *
+                        </label>
+
+                        <input
+                            type="number"
+                            id="projectBudget"
+                            name="budget"
+                            min="1"
+                            max="100000000"
+                            step="0.01"
+                            required
+                            placeholder="Example: 15000">
+                    </div>
+
+                    <div class="bh-form-field">
+                        <label for="projectSkills">
+                            Required skills *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="projectSkills"
+                            name="skills"
+                            required
+                            maxlength="300"
+                            placeholder="Masonry, carpentry, plumbing">
+                    </div>
+
+                </div>
+
+                <div class="bh-form-field">
+                    <label for="projectRequirements">
+                        Additional requirements *
+                    </label>
+
+                    <textarea
+                        id="projectRequirements"
+                        name="requirements"
+                        rows="5"
+                        maxlength="1500"
+                        required
+                        placeholder="Describe experience, materials or other requirements.">
+                    </textarea>
+                </div>
+
+                <div class="bh-form-field">
+                    <label for="contactName">Contact name *</label>
+                    <input
+                        type="text"
+                        id="contactName"
+                        name="contactName"
+                        maxlength="100"
+                        required>
+                </div>
+
+                <div class="bh-form-field">
+                    <label for="contactEmail">Contact email *</label>
+                    <input
+                        type="email"
+                        id="contactEmail"
+                        name="contactEmail"
+                        maxlength="150"
+                        required
+                        placeholder="example@email.com">
+                </div>
+
+            </section>
+
+
+            <!-- STEP 4 -->
+
+            <section class="bh-form-step" data-step="4">
+
+                <h2>Step 4 — Review Your Project</h2>
+
+                <p class="bh-form-intro">
+                    Check your information before completing
+                    the demonstration submission.
+                </p>
+
+                <div id="projectReview" class="bh-review-panel">
+                </div>
+
+                <label class="bh-terms">
+                    <input
+                        type="checkbox"
+                        id="termsConfirmation"
+                        required>
+
+                    <span>
+                        I confirm that the information provided
+                        is accurate and that I am authorized
+                        to submit this project.
+                    </span>
+                </label>
+
+                <div class="bh-demo-notice">
+                    <strong>Demonstration only</strong>
+                    <p>
+                        This version does not publish to a live
+                        platform or transmit contact information.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- FORM FEEDBACK -->
+
+            <div
+                id="formMessage"
+                class="bh-form-message"
+                role="alert"
+                aria-live="polite">
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <div class="bh-form-navigation">
+
+                <button
+                    type="button"
+                    id="previousStep"
+                    class="button button-secondary"
+                    hidden>
+                    BACK
+                </button>
+
+                <span class="bh-step-count" id="stepCount">
+                    Step 1 of 4
+                </span>
+
+                <button
+                    type="button"
+                    id="nextStep"
+                    class="button button-primary">
+                    CONTINUE
+                </button>
+
+                <button
+                    type="submit"
+                    id="submitProject"
+                    class="button button-primary"
+                    hidden>
+                    COMPLETE DEMO SUBMISSION
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <div id="submissionSuccess" class="bh-success-panel" hidden>
+
+            <h2>Project Submission Completed</h2>
+
+            <p id="successMessage">
+                Your demonstration project has been prepared.
+            </p>
+
+            <a href="projects.html" class="button button-primary">
+                RETURN TO PROJECTS
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer class="site-footer">
+    <div class="container footer-content">
+
+        <div class="footer-brand">
+            <a href="home.html" class="logo">
+                Builder<span>Hub</span>
+            </a>
+            <p>Build Together. Connect Locally. Make Projects Happen.</p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear">2026</span> BuilderHub.</p>
+            <p>Placeholder demonstration version.</p>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
