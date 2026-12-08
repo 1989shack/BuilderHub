@@ -56,3 +56,4 @@ Search: `1989SHACK Builder Hub` — Install — Launch
 git clone https://github.com/BuilderHubLR/1989SHACK-Builder-Hub.git
 cd 1989SHACK-Builder-Hub
 ./1989SHACK-Builder-Hub.exe
+
