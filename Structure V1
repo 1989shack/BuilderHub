@@ -1,0 +1,34 @@
+BuilderHub/
+│
+├── package.json
+├── app.js
+├── README.md                 # Correct BuilderHub description
+│
+├── public/
+│   ├── css/
+│   │   └── styles.css        # Shared layout and styling
+│   │
+│   ├── js/
+│   │   ├── main.js           # Shared browser interactions
+│   │   ├── projects.js       # Project page interactions
+│   │   └── builders.js       # Builder page interactions
+│   │
+│   └── images/
+│       └── placeholders/     # Placeholder visuals only
+│
+├── pages/
+│   ├── home.html             # A — Homepage
+│   ├── projects.html         # B — Browse Projects
+│   ├── project-detail.html   # B — Project Detail
+│   ├── project-create.html   # B — Four-Step Creation
+│   ├── builders.html         # C — Browse Builders
+│   ├── builder-detail.html   # C — Builder Profile Detail
+│   └── test.html             # D — Safe Test Page
+│
+├── data/
+│   ├── projects.js           # Three fictional examples
+│   └── builders.js           # Three fictional examples
+│
+└── docs/
+    ├── application-structure.md
+    └── document-control.md
