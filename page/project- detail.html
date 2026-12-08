@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Details | BuilderHub</title>
+
+    <link rel="stylesheet" href="../public/css/styles.css">
+
+    <script src="../data/projects.js" defer></script>
+    <script src="../public/js/projects.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="home.html" class="logo">
+            Builder<span>Hub</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mainNavigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="main-navigation" id="mainNavigation">
+            <a href="home.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="builders.html">Builders</a>
+            <a href="project-create.html" class="nav-cta">
+                Post a Project
+            </a>
+        </nav>
+
+    </div>
+</header>
+
+
+<main class="bh-detail-section">
+
+    <div class="container">
+
+        <a href="projects.html" class="text-link">
+            ← Back to Projects
+        </a>
+
+        <div id="projectDetail">
+
+            <div class="bh-empty-state">
+                <p>Loading project information...</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer class="site-footer">
+    <div class="container footer-content">
+
+        <div class="footer-brand">
+            <a href="home.html" class="logo">
+                Builder<span>Hub</span>
+            </a>
+            <p>
+                Build Together. Connect Locally.
+                Make Projects Happen.
+            </p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; <span id="currentYear">2026</span>
+                BuilderHub. All rights reserved.
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
