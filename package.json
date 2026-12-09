@@ -1,4 +1,6 @@
-﻿{
+
+
+{
   "name": "@1989shack/builderhub",
   "version": "1.0.0",
   "description": "Global Architecture Infrastructure Hosting Platform - 1989shack.com is the backyard for all incoming domains",
@@ -7,7 +9,7 @@
     "start": "node app.js"
   },
   "engines": {
-    "node": "26.12.0"
+    "node": "22.x"
   },
   "author": "Martin M. Shariff - Global Village Network G.V.N."
 }
