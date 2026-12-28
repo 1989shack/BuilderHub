@@ -1,6 +1,6 @@
 {
   "name": "@1989shack/builderhub",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "BuilderHub — connect local builders, clients and projects in Liberia.",
   "main": "app.js",
   "scripts": {
