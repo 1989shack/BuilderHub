@@ -300,13 +300,13 @@
       const user = await window.BHAuth.requireAuth();
       const email = $("dashboardEmail");
       if (email) email.textContent = user.email || user.displayName || "Signed-in member";
-      const projects = await api("/api/gaihp/marketplace/me/projects", { auth: true });
-      root.innerHTML = projects.length ? projects.map(projectCard).join("") : '<div class="bh-empty-state"><h3>No projects yet</h3><p>Projects you publish will appear here.</p><a class="button button-primary" href="/project-create.html">POST A PROJECT</a></div>';
-      hideMessage(message);
       $("signOutButton")?.addEventListener("click", async () => {
         await window.BHAuth.signOut();
         window.location.href = "/sign-in.html";
       });
+      const projects = await api("/api/gaihp/marketplace/me/projects", { auth: true });
+      root.innerHTML = projects.length ? projects.map(projectCard).join("") : '<div class="bh-empty-state"><h3>No projects yet</h3><p>Projects you publish will appear here.</p><a class="button button-primary" href="/project-create.html">POST A PROJECT</a></div>';
+      hideMessage(message);
     } catch (error) {
       showMessage(message, error.message, "error");
     }
@@ -324,11 +324,24 @@
       signUpForm.querySelectorAll("input,select,button").forEach((el) => { el.disabled = true; });
       return;
     }
-    $("showSignUp")?.addEventListener("click", () => {
-      signInForm.hidden = true; signUpForm.hidden = false; hideMessage(message);
+    const showSignUp = $("showSignUp");
+    const showSignIn = $("showSignIn");
+    const switchLabel = $("authSwitchLabel");
+    const requestedType = new URLSearchParams(window.location.search).get("type");
+    if (["builder", "client"].includes(requestedType)) $("signUpType").value = requestedType;
+    showSignUp?.addEventListener("click", () => {
+      signInForm.hidden = true; signUpForm.hidden = false;
+      if (showSignUp) showSignUp.hidden = true;
+      if (showSignIn) showSignIn.hidden = false;
+      if (switchLabel) switchLabel.textContent = "Already have an account?";
+      hideMessage(message);
     });
-    $("showSignIn")?.addEventListener("click", () => {
-      signUpForm.hidden = true; signInForm.hidden = false; hideMessage(message);
+    showSignIn?.addEventListener("click", () => {
+      signUpForm.hidden = true; signInForm.hidden = false;
+      if (showSignUp) showSignUp.hidden = false;
+      if (showSignIn) showSignIn.hidden = true;
+      if (switchLabel) switchLabel.textContent = "New to BuilderHub?";
+      hideMessage(message);
     });
     signInForm.addEventListener("submit", async (event) => {
       event.preventDefault();
