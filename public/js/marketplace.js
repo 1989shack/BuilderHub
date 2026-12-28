@@ -256,6 +256,22 @@
       const accountType = $("accountType");
       const requestedType = new URLSearchParams(window.location.search).get("type");
       if (accountType && ["builder", "client"].includes(requestedType)) accountType.value = requestedType;
+      try {
+        const profile = await api("/api/gaihp/marketplace/me/profile", { auth: true });
+        if (profile) {
+          if (accountType) accountType.value = profile.account_type || accountType.value;
+          if ($("displayName")) $("displayName").value = profile.display_name || "";
+          if ($("bio")) $("bio").value = profile.bio || "";
+          if ($("location")) $("location").value = profile.location || "";
+          if ($("skills")) $("skills").value = (profile.skills || []).join(", ");
+          if ($("portfolioUrl")) $("portfolioUrl").value = profile.portfolio_url || "";
+          if ($("avatarUrl")) $("avatarUrl").value = profile.avatar_url || "";
+          const visibility = form.querySelector('[name="is_public"]');
+          if (visibility) visibility.checked = Boolean(profile.is_public);
+        }
+      } catch (profileError) {
+        showMessage(message, `Profile data could not be loaded yet: ${profileError.message}`, "error");
+      }
     } catch (error) {
       showMessage(message, error.message, "error");
       return;
