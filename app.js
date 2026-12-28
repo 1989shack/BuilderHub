@@ -53,7 +53,9 @@ async function readRequestBody(req, maxBytes = 65536) {
       size += chunk.length;
       if (size > maxBytes) {
         reject(new Error("request_too_large"));
-        req.destroy();
+        chunks.length = 0;
+        req.removeAllListeners("data");
+        req.resume();
         return;
       }
       chunks.push(chunk);
@@ -177,17 +179,17 @@ function createServer() {
       void proxyGaihp("/api/v1/marketplace/builders", req, res);
       return;
     }
-    const projectStatusMatch = pathname.match(/^\\/api\\/gaihp\\/marketplace\\/projects\\/([0-9a-fA-F-]{36})\\/status$/);
+    const projectStatusMatch = pathname.match(/^\/api\/gaihp\/marketplace\/projects\/([0-9a-fA-F-]{36})\/status$/);
     if (projectStatusMatch && req.method === "PATCH") {
       void proxyGaihp(`/api/v1/marketplace/projects/${projectStatusMatch[1]}/status${new URL(req.url || "/", "http://localhost").search}`, req, res);
       return;
     }
-    const projectDetailMatch = pathname.match(/^\\/api\\/gaihp\\/marketplace\\/projects\\/([0-9a-fA-F-]{36})$/);
+    const projectDetailMatch = pathname.match(/^\/api\/gaihp\/marketplace\/projects\/([0-9a-fA-F-]{36})$/);
     if (projectDetailMatch && ["GET", "HEAD"].includes(req.method)) {
       void proxyGaihp(`/api/v1/marketplace/projects/${projectDetailMatch[1]}`, req, res);
       return;
     }
-    const builderDetailMatch = pathname.match(/^\\/api\\/gaihp\\/marketplace\\/builders\\/([A-Za-z0-9_-]{1,128})$/);
+    const builderDetailMatch = pathname.match(/^\/api\/gaihp\/marketplace\/builders\/([A-Za-z0-9_-]{1,128})$/);
     if (builderDetailMatch && ["GET", "HEAD"].includes(req.method)) {
       void proxyGaihp(`/api/v1/marketplace/builders/${encodeURIComponent(builderDetailMatch[1])}`, req, res);
       return;
