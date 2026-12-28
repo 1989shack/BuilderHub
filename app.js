@@ -180,6 +180,10 @@ function createServer() {
       void proxyGaihp("/api/v1/marketplace/profile", req, res);
       return;
     }
+    if (pathname === "/api/gaihp/marketplace/admin/projects" && ["GET", "HEAD"].includes(req.method)) {
+      void proxyGaihp("/api/v1/marketplace/admin/projects", req, res);
+      return;
+    }
     if (pathname === "/api/gaihp/marketplace/builders" && ["GET", "HEAD"].includes(req.method)) {
       void proxyGaihp("/api/v1/marketplace/builders", req, res);
       return;
