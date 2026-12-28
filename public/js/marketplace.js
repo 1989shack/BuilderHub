@@ -65,7 +65,7 @@
         <p class="bh-builder-location">${esc(builder.location || "Location not listed")}</p>
         <p>${esc(builder.bio || "BuilderHub community member.")}</p>
         <div class="bh-chip-row">${skills}</div>
-        <a class="text-link" href="/builder.html?uid=${encodeURIComponent(builder.firebase_uid)}">VIEW PROFILE →</a>
+        <a class="text-link" href="/builder.html?uid=${encodeURIComponent(builder.id)}">VIEW PROFILE →</a>
       </article>`;
   }
 
@@ -222,7 +222,7 @@
   async function initBuilderDetail() {
     const root = $("builderDetail");
     if (!root) return;
-    const uid = new URLSearchParams(window.location.search).get("uid");
+    const uid = new URLSearchParams(window.location.search).get("id");
     if (!uid) {
       root.innerHTML = '<div class="bh-empty-state"><h2>Builder not found</h2><p>No profile ID was supplied.</p></div>';
       return;
