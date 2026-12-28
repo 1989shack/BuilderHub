@@ -34,7 +34,7 @@ test("health endpoint reports BuilderHub liveness", async () => {
 });
 
 test("friendly marketplace routes serve the generated pages", async () => {
-  for (const route of ["/projects", "/project-create", "/project-detail", "/builders", "/builder", "/profile", "/dashboard", "/sign-in"]) {
+  for (const route of ["/projects", "/project-create", "/project-detail", "/builders", "/builder", "/profile", "/dashboard", "/admin", "/sign-in"]) {
     const response = await fetch(`${baseUrl}${route}`);
     assert.equal(response.status, 200, route);
     assert.match(response.headers.get("content-type"), /text\/html/);
