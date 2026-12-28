@@ -30,6 +30,7 @@ const ROUTES = {
   "/project-create": "/project-create.html",
   "/project-detail": "/project-detail.html",
   "/builders": "/builders.html",
+  "/builder": "/builder.html",
   "/profile": "/profile.html",
   "/dashboard": "/dashboard.html",
   "/sign-in": "/sign-in.html"
