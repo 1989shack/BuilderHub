@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="BuilderHub connects builders, clients and project opportunities.">
+  <title>Find Builders | BuilderHub</title>
+  <link rel="stylesheet" href="/public/css/styles.css">
+  <script type="module" src="/public/js/auth.js"></script>
+  <script src="/public/js/marketplace.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="BuilderHub Home">Builder<span>Hub</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mainNavigation"><span></span><span></span><span></span></button>
+    <nav class="main-navigation" id="mainNavigation">
+      <a href="/">Home</a><a href="/projects.html">Projects</a><a href="/builders.html">Builders</a>
+      <a href="/dashboard.html" data-auth-signed-in hidden>Dashboard</a>
+      <a href="/sign-in.html" class="nav-cta" data-auth-signed-out>Sign In</a>
+      <a href="/project-create.html" class="nav-cta">Post a Project</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="bh-page-hero"><div class="container"><span class="eyebrow">BUILDER DIRECTORY</span><h1>Meet local builders.<br><span>Discover real skills.</span></h1><p>Browse public builder profiles and find people whose experience matches your project.</p><a href="/sign-in.html?type=builder" class="button button-primary">CREATE YOUR BUILDER PROFILE</a></div></section>
+  <section class="bh-project-section"><div class="container">
+    <div class="section-heading"><span class="eyebrow">THE COMMUNITY</span><h2>Public Builder Profiles</h2></div>
+    <div id="builderLoadMessage" class="bh-message" role="status" hidden></div>
+    <div class="bh-builder-grid" id="builderList" aria-live="polite"></div>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="container footer-content">
+  <div class="footer-brand"><a href="/" class="logo">Builder<span>Hub</span></a><p>Build Together. Connect Locally. Make Projects Happen.</p></div>
+  <div class="footer-links"><a href="/projects.html">Projects</a><a href="/builders.html">Builders</a><a href="/profile.html">Create Profile</a><a href="/dashboard.html">Dashboard</a></div>
+  <div class="footer-bottom"><p>&copy; <span id="currentYear">2026</span> BuilderHub. All rights reserved.</p><p>Built for connection and collaboration.</p></div>
+</div></footer>
+</body></html>
