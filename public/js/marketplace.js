@@ -16,6 +16,7 @@
     node.hidden = false;
   };
   const hideMessage = (node) => { if (node) node.hidden = true; };
+  const waitForAuth = () => window.BHAuthReady || new Promise((resolve) => window.addEventListener("bh-auth-ready", () => resolve(), { once: true }));
 
   async function api(path, { method = "GET", body, auth = false } = {}) {
     const headers = { Accept: "application/json" };
@@ -177,7 +178,7 @@
       const button = $("submitProject");
       if (button) { button.disabled = true; button.textContent = "PUBLISHING…"; }
       try {
-        await window.BHAuthReady;
+        await waitForAuth();
         await window.BHAuth.requireAuth();
         const data = new FormData(form);
         const payload = {
@@ -247,7 +248,7 @@
     if (!form) return;
     const message = $("profileMessage");
     try {
-      await window.BHAuthReady;
+      await waitForAuth();
       const user = await window.BHAuth.requireAuth();
       const display = $("displayName");
       if (display && !display.value) display.value = user.displayName || "";
@@ -294,7 +295,7 @@
     if (!root) return;
     const message = $("dashboardMessage");
     try {
-      await window.BHAuthReady;
+      await waitForAuth();
       const user = await window.BHAuth.requireAuth();
       const email = $("dashboardEmail");
       if (email) email.textContent = user.email || user.displayName || "Signed-in member";
@@ -315,7 +316,7 @@
     const signUpForm = $("signUpForm");
     if (!signInForm || !signUpForm) return;
     const message = $("authMessage");
-    await window.BHAuthReady;
+    await waitForAuth();
     if (!window.BHAuth?.configured) {
       showMessage(message, "Account registration and sign-in are waiting for the Firebase Web API key to be configured on this staging service. Public marketplace browsing remains available.", "error");
       signInForm.querySelectorAll("input,button").forEach((el) => { el.disabled = true; });
