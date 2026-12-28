@@ -540,3 +540,14 @@ button:focus-visible {
 .bh-category{display:inline-block;padding:5px 10px;border-radius:20px;background:#fff2e4;color:#9a4e0b;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
 .bh-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf3f8;color:#53677e;font-size:11px;font-weight:700;text-transform:capitalize}
 .bh-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+
+.bh-admin-list{display:grid;gap:16px}
+.bh-admin-card{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:center;background:#fff;border:1px solid #e5ebf1;border-radius:10px;padding:22px;box-shadow:0 8px 28px rgba(22,45,70,.04)}
+.bh-admin-card h3{font-size:20px;color:#172f50;margin:12px 0 6px}
+.bh-admin-card p{font-size:13px;color:#657286;margin:6px 0}
+.bh-admin-description{max-width:760px}
+.bh-admin-actions{display:grid;gap:10px}
+.bh-admin-actions label{font-size:12px;font-weight:700;color:#52657c}
+.bh-admin-actions select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #d7e0e9;border-radius:6px;background:#fff}
+@media(max-width:700px){.bh-admin-card{grid-template-columns:1fr}}
