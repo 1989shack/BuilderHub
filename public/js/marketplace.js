@@ -41,6 +41,7 @@
 
   function projectCard(project) {
     const skills = (project.required_skills || []).slice(0, 4).map((skill) => `<span class="bh-chip">${esc(skill)}</span>`).join("");
+    const action = project.status === "published" ? `<a href="/project-detail.html?id=${encodeURIComponent(project.id)}" class="button button-primary">VIEW PROJECT</a>` : '<span class="bh-chip">Not publicly listed</span>';
     return `
       <article class="bh-project-card">
         <div class="bh-card-top"><span class="bh-category">${esc(project.category)}</span><span class="bh-status">${esc(project.status)}</span></div>
@@ -52,7 +53,7 @@
           <span><strong>Duration</strong> ${esc(project.duration)}</span>
         </div>
         <div class="bh-chip-row">${skills}</div>
-        <a href="/project-detail.html?id=${encodeURIComponent(project.id)}" class="button button-primary">VIEW PROJECT</a>
+        ${action}
       </article>`;
   }
 
