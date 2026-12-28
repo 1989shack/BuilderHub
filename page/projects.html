@@ -1,196 +1,45 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Projects | BuilderHub</title>
-
-    <link rel="stylesheet" href="../public/css/styles.css">
-
-    <script src="../data/projects.js" defer></script>
-    <script src="../public/js/projects.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="BuilderHub connects builders, clients and project opportunities.">
+  <title>Projects | BuilderHub</title>
+  <link rel="stylesheet" href="/public/css/styles.css">
+  <script type="module" src="/public/js/auth.js"></script>
+  <script src="/public/js/marketplace.js" defer></script>
 </head>
-
 <body>
-
 <header class="site-header">
-    <div class="container header-inner">
-
-        <a href="home.html" class="logo">
-            Builder<span>Hub</span>
-        </a>
-
-        <button class="menu-toggle" id="menuToggle"
-            aria-label="Toggle navigation"
-            aria-expanded="false"
-            aria-controls="mainNavigation">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-        <nav class="main-navigation" id="mainNavigation">
-            <a href="home.html">Home</a>
-            <a href="projects.html">Projects</a>
-            <a href="builders.html">Builders</a>
-            <a href="project-create.html" class="nav-cta">
-                Post a Project
-            </a>
-        </nav>
-
-    </div>
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="BuilderHub Home">Builder<span>Hub</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mainNavigation"><span></span><span></span><span></span></button>
+    <nav class="main-navigation" id="mainNavigation">
+      <a href="/">Home</a><a href="/projects.html">Projects</a><a href="/builders.html">Builders</a>
+      <a href="/dashboard.html" data-auth-signed-in hidden>Dashboard</a>
+      <a href="/sign-in.html" class="nav-cta" data-auth-signed-out>Sign In</a>
+      <a href="/project-create.html" class="nav-cta">Post a Project</a>
+    </nav>
+  </div>
 </header>
-
-
 <main>
-
-    <section class="bh-page-hero">
-        <div class="container">
-            <span class="eyebrow">PROJECT OPPORTUNITIES</span>
-
-            <h1>Discover Projects.<br>
-                <span>Make Connections.</span>
-            </h1>
-
-            <p>
-                Explore project opportunities and discover where
-                your skills and ideas can make a difference.
-            </p>
-
-            <a href="project-create.html" class="button button-primary">
-                POST A PROJECT
-            </a>
-        </div>
-    </section>
-
-
-    <section class="bh-project-section">
-        <div class="container">
-
-            <div class="section-heading">
-                <span class="eyebrow">EXPLORE BUILDERHUB</span>
-                <h2>Available Projects</h2>
-                <p>
-                    Search and filter project opportunities.
-                </p>
-            </div>
-
-
-            <!-- FILTERS -->
-
-            <div class="bh-filter-panel">
-
-                <div class="bh-filter-grid">
-
-                    <div>
-                        <label for="projectSearch">Search projects</label>
-                        <input
-                            type="search"
-                            id="projectSearch"
-                            placeholder="Search by title or keyword">
-                    </div>
-
-                    <div>
-                        <label for="categoryFilter">Category</label>
-                        <select id="categoryFilter">
-                            <option value="">All categories</option>
-                            <option value="Construction">Construction</option>
-                            <option value="Renovation">Renovation</option>
-                            <option value="Infrastructure">Infrastructure</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="locationFilter">Location</label>
-                        <select id="locationFilter">
-                            <option value="">All locations</option>
-                            <option value="Monrovia">Monrovia</option>
-                            <option value="Paynesville">Paynesville</option>
-                            <option value="Buchanan">Buchanan</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="statusFilter">Status</label>
-                        <select id="statusFilter">
-                            <option value="">All statuses</option>
-                            <option value="Open">Open</option>
-                            <option value="Closed">Closed</option>
-                        </select>
-                    </div>
-
-                </div>
-
-                <button id="clearFilters" class="button button-secondary">
-                    CLEAR FILTERS
-                </button>
-
-            </div>
-
-
-            <div class="bh-results-heading">
-                <h3>Project Listings</h3>
-                <span id="projectCount" aria-live="polite">
-                    3 projects
-                </span>
-            </div>
-
-
-            <!-- PROJECT RESULTS -->
-
-            <div
-                class="bh-project-grid"
-                id="projectList"
-                aria-live="polite">
-            </div>
-
-
-            <div class="bh-empty-state" id="emptyState" hidden>
-                <h3>No projects found</h3>
-                <p>
-                    Try changing your search or filters.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
+  <section class="bh-page-hero"><div class="container"><span class="eyebrow">PROJECT OPPORTUNITIES</span><h1>Discover projects.<br><span>Make connections.</span></h1><p>Explore published opportunities and discover where your skills can make a difference.</p><a href="/project-create.html" class="button button-primary">POST A PROJECT</a></div></section>
+  <section class="bh-project-section"><div class="container">
+    <div class="section-heading"><span class="eyebrow">EXPLORE BUILDERHUB</span><h2>Available Projects</h2><p>Search and filter published project opportunities.</p></div>
+    <div class="bh-filter-panel"><div class="bh-filter-grid">
+      <div><label for="projectSearch">Search projects</label><input type="search" id="projectSearch" placeholder="Title, description or skill"></div>
+      <div><label for="categoryFilter">Category</label><select id="categoryFilter"><option value="">All categories</option></select></div>
+      <div><label for="locationFilter">Location</label><input type="search" id="locationFilter" placeholder="City or country"></div>
+    </div><button id="clearFilters" class="button button-secondary" type="button">CLEAR FILTERS</button></div>
+    <div id="projectLoadMessage" class="bh-message" role="status" hidden></div>
+    <div class="bh-results-heading"><h3>Project Listings</h3><span id="projectCount" aria-live="polite">Loading…</span></div>
+    <div class="bh-project-grid" id="projectList" aria-live="polite"></div>
+    <div class="bh-empty-state" id="emptyState" hidden><h3>No projects found</h3><p>Try changing your search or filters.</p></div>
+  </div></section>
 </main>
-
-
-<footer class="site-footer" id="footer">
-    <div class="container footer-content">
-
-        <div class="footer-brand">
-            <a href="home.html" class="logo">
-                Builder<span>Hub</span>
-            </a>
-            <p>
-                Build Together. Connect Locally.
-                Make Projects Happen.
-            </p>
-        </div>
-
-        <div class="footer-links">
-            <a href="home.html">Home</a>
-            <a href="projects.html">Projects</a>
-            <a href="builders.html">Builders</a>
-        </div>
-
-        <div class="footer-bottom">
-            <p>
-                &copy; <span id="currentYear">2026</span>
-                BuilderHub. All rights reserved.
-            </p>
-            <p>Placeholder demonstration version.</p>
-        </div>
-
-    </div>
-</footer>
-
-</body>
-</html>
-
-
+<footer class="site-footer"><div class="container footer-content">
+  <div class="footer-brand"><a href="/" class="logo">Builder<span>Hub</span></a><p>Build Together. Connect Locally. Make Projects Happen.</p></div>
+  <div class="footer-links"><a href="/projects.html">Projects</a><a href="/builders.html">Builders</a><a href="/profile.html">Create Profile</a><a href="/dashboard.html">Dashboard</a></div>
+  <div class="footer-bottom"><p>&copy; <span id="currentYear">2026</span> BuilderHub. All rights reserved.</p><p>Built for connection and collaboration.</p></div>
+</div></footer>
+</body></html>
