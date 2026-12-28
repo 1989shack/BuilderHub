@@ -97,11 +97,18 @@ async function initializeBuilderHubAuth() {
     }
   };
 
+  let resolveInitialAuthState;
+  const initialAuthState = new Promise((resolve) => { resolveInitialAuthState = resolve; });
   onAuthStateChanged(auth, (user) => {
     document.querySelectorAll("[data-auth-signed-in]").forEach((node) => { node.hidden = !user; });
     document.querySelectorAll("[data-auth-signed-out]").forEach((node) => { node.hidden = Boolean(user); });
     emitAuthReady({ configured: true, user });
+    if (resolveInitialAuthState) {
+      resolveInitialAuthState(user);
+      resolveInitialAuthState = null;
+    }
   });
+  await initialAuthState;
 
   return { configured: true, auth };
 }
