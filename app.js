@@ -172,6 +172,10 @@ function createServer() {
       void proxyGaihp("/api/v1/marketplace/me/projects", req, res);
       return;
     }
+    if (pathname === "/api/gaihp/marketplace/me/profile" && ["GET", "HEAD"].includes(req.method)) {
+      void proxyGaihp("/api/v1/marketplace/me/profile", req, res);
+      return;
+    }
     if (pathname === "/api/gaihp/marketplace/profile" && req.method === "POST") {
       void proxyGaihp("/api/v1/marketplace/profile", req, res);
       return;
