@@ -40,6 +40,36 @@ function sendJson(res, statusCode, body) {
   res.end(JSON.stringify(body));
 }
 
+async function proxyPublicGaihp(apiPath, res) {
+  const configuredBase = (process.env.GAIHP_API_BASE_URL || "").trim();
+  if (!configuredBase) {
+    sendJson(res, 503, { status: "not_configured", service: "GAIHP" });
+    return;
+  }
+
+  try {
+    const base = new URL(configuredBase);
+    if (base.protocol !== "https:") {
+      sendJson(res, 503, { status: "invalid_upstream_configuration", service: "GAIHP" });
+      return;
+    }
+
+    const upstream = await fetch(new URL(apiPath, base), {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(5000)
+    });
+    const body = await upstream.text();
+    res.writeHead(upstream.status, {
+      "Content-Type": upstream.headers.get("content-type") || "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff"
+    });
+    res.end(body);
+  } catch {
+    sendJson(res, 502, { status: "upstream_unavailable", service: "GAIHP" });
+  }
+}
+
 function createServer() {
   return http.createServer((req, res) => {
     if (req.method !== "GET" && req.method !== "HEAD") {
@@ -59,6 +89,14 @@ function createServer() {
 
     if (pathname === "/health") {
       sendJson(res, 200, { status: "ok", service: "BuilderHub" });
+      return;
+    }
+    if (pathname === "/api/gaihp/health") {
+      void proxyPublicGaihp("/api/v1/health", res);
+      return;
+    }
+    if (pathname === "/api/gaihp/services") {
+      void proxyPublicGaihp("/api/v1/services", res);
       return;
     }
 
