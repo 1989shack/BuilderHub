@@ -27,8 +27,15 @@ for (const entry of fs.readdirSync(pageDir, { withFileTypes: true })) {
   const source = path.join(pageDir, entry.name);
   const destination = path.join(outputDir, entry.name);
   fs.copyFileSync(source, destination);
+
   if (entry.name === "home.html") {
     fs.copyFileSync(source, path.join(outputDir, "index.html"));
+  }
+
+  // The source file contains a legacy space in its name; the app links to the
+  // conventional hyphenated route, so emit both names in the build artifact.
+  if (entry.name === "project- detail.html") {
+    fs.copyFileSync(source, path.join(outputDir, "project-detail.html"));
   }
 }
 
@@ -37,6 +44,9 @@ copyDirectory(dataDir, path.join(outputDir, "data"));
 
 if (!fs.existsSync(path.join(outputDir, "index.html"))) {
   throw new Error("Build did not produce frontend/build/index.html");
+}
+if (!fs.existsSync(path.join(outputDir, "project-detail.html"))) {
+  throw new Error("Build did not produce frontend/build/project-detail.html");
 }
 
 process.stdout.write("BuilderHub build complete: frontend/build\n");
