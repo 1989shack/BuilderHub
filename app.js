@@ -28,7 +28,7 @@ const ROUTES = {
   "/home.html": "/index.html",
   "/projects": "/projects.html",
   "/project-create": "/project-create.html",
-  "/project-detail": "/project- detail.html"
+  "/project-detail": "/project-detail.html"
 };
 
 function sendJson(res, statusCode, body) {
