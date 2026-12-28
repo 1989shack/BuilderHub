@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: builderhub-origin
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
