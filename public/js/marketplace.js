@@ -316,6 +316,9 @@
       const user = await window.BHAuth.requireAuth();
       const email = $("dashboardEmail");
       if (email) email.textContent = user.email || user.displayName || "Signed-in member";
+      const identity = await api("/api/gaihp/identity/me", { auth: true });
+      const adminLink = $("adminLink");
+      if (adminLink && (identity.roles || []).some((role) => ["admin", "platform_operator"].includes(role))) adminLink.hidden = false;
       $("signOutButton")?.addEventListener("click", async () => {
         await window.BHAuth.signOut();
         window.location.href = "/sign-in.html";
@@ -324,6 +327,65 @@
       root.innerHTML = projects.length ? projects.map(projectCard).join("") : '<div class="bh-empty-state"><h3>No projects yet</h3><p>Projects you publish will appear here.</p><a class="button button-primary" href="/project-create.html">POST A PROJECT</a></div>';
       hideMessage(message);
     } catch (error) {
+      showMessage(message, error.message, "error");
+    }
+  }
+
+
+  async function initAdmin() {
+    const root = $("adminProjects");
+    if (!root) return;
+    const message = $("adminMessage");
+    try {
+      await waitForAuth();
+      await window.BHAuth.requireAuth();
+      const projects = await api("/api/gaihp/marketplace/admin/projects", { auth: true });
+      if (!projects.length) {
+        root.innerHTML = '<div class="bh-empty-state"><h3>No projects to moderate</h3><p>New marketplace projects will appear here.</p></div>';
+        hideMessage(message);
+        return;
+      }
+      root.innerHTML = projects.map((project) => `
+        <article class="bh-admin-card" data-project-id="${esc(project.id)}">
+          <div class="bh-admin-main">
+            <div class="bh-card-top"><span class="bh-category">${esc(project.category)}</span><span class="bh-status">${esc(project.status)}</span></div>
+            <h3>${esc(project.title)}</h3>
+            <p>${esc(project.location)} · ${esc(money(project.budget, project.currency))} · ${esc(project.duration)}</p>
+            <p class="bh-admin-description">${esc(project.description)}</p>
+          </div>
+          <div class="bh-admin-actions">
+            <label>Status
+              <select data-admin-status>
+                <option value="published" ${project.status === "published" ? "selected" : ""}>Published</option>
+                <option value="closed" ${project.status === "closed" ? "selected" : ""}>Closed</option>
+                <option value="removed" ${project.status === "removed" ? "selected" : ""}>Removed</option>
+              </select>
+            </label>
+            <button class="button button-primary" type="button" data-admin-save>UPDATE STATUS</button>
+          </div>
+        </article>`).join("");
+      hideMessage(message);
+      root.querySelectorAll("[data-admin-save]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const card = button.closest("[data-project-id]");
+          const projectId = card?.dataset.projectId;
+          const status = card?.querySelector("[data-admin-status]")?.value;
+          if (!projectId || !status) return;
+          button.disabled = true;
+          button.textContent = "UPDATING…";
+          try {
+            await api(`/api/gaihp/marketplace/projects/${encodeURIComponent(projectId)}/status?status=${encodeURIComponent(status)}`, { method: "PATCH", auth: true });
+            await initAdmin();
+          } catch (error) {
+            showMessage(message, error.message, "error");
+          } finally {
+            button.disabled = false;
+            button.textContent = "UPDATE STATUS";
+          }
+        });
+      });
+    } catch (error) {
+      root.innerHTML = "";
       showMessage(message, error.message, "error");
     }
   }
@@ -395,6 +457,7 @@
     initBuilderDetail();
     initProfile();
     initDashboard();
+    initAdmin();
     initAuthPage();
   });
 })();
