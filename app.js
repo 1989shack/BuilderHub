@@ -54,9 +54,10 @@ async function proxyPublicGaihp(apiPath, res) {
       return;
     }
 
-    const upstream = await fetch(new URL(apiPath, base), {
+    const target = new URL(apiPath, base);
+    const upstream = await fetch(target, {
       headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(5000)
+      signal: AbortSignal.timeout(15000)
     });
     const body = await upstream.text();
     res.writeHead(upstream.status, {
@@ -65,7 +66,8 @@ async function proxyPublicGaihp(apiPath, res) {
       "X-Content-Type-Options": "nosniff"
     });
     res.end(body);
-  } catch {
+  } catch (error) {
+    process.stderr.write(`GAIHP public upstream failed (${apiPath}): ${error && error.name ? error.name : "Error"}\n`);
     sendJson(res, 502, { status: "upstream_unavailable", service: "GAIHP" });
   }
 }
