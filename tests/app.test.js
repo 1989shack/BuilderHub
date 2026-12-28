@@ -61,11 +61,12 @@ test("marketplace proxy targets the fixed GAIHP API route", async () => {
       headers: { "Content-Type": "application/json" }
     });
   };
-  const response = await fetch(`${baseUrl}/api/gaihp/marketplace/projects`);
+  const response = await originalFetch(`${baseUrl}/api/gaihp/marketplace/projects`);
   assert.equal(response.status, 200);
   assert.equal(calledUrl, "https://gaihp-staging.example/api/v1/marketplace/projects");
   assert.equal(calledOptions.method, "GET");
   assert.deepEqual(await response.json(), [{ id: "p-1", title: "Published project" }]);
+  global.fetch = originalFetch;
 });
 
 test("marketplace proxy forwards bearer identity only to the fixed upstream", async () => {
@@ -79,7 +80,7 @@ test("marketplace proxy forwards bearer identity only to the fixed upstream", as
       headers: { "Content-Type": "application/json" }
     });
   };
-  const response = await fetch(`${baseUrl}/api/gaihp/marketplace/projects`, {
+  const response = await originalFetch(`${baseUrl}/api/gaihp/marketplace/projects`, {
     method: "POST",
     headers: {
       Authorization: "Bearer test-firebase-token",
@@ -91,6 +92,7 @@ test("marketplace proxy forwards bearer identity only to the fixed upstream", as
   assert.equal(calledUrl, "https://gaihp-staging.example/api/v1/marketplace/projects");
   assert.equal(calledOptions.headers.Authorization, "Bearer test-firebase-token");
   assert.equal(calledOptions.body, JSON.stringify({ title: "New project" }));
+  global.fetch = originalFetch;
 });
 
 test("unmapped GAIHP routes are not an open proxy", async () => {
