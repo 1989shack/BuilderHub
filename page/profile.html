@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="BuilderHub connects builders, clients and project opportunities.">
+  <title>Create Your Profile | BuilderHub</title>
+  <link rel="stylesheet" href="/public/css/styles.css">
+  <script type="module" src="/public/js/auth.js"></script>
+  <script src="/public/js/marketplace.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="BuilderHub Home">Builder<span>Hub</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mainNavigation"><span></span><span></span><span></span></button>
+    <nav class="main-navigation" id="mainNavigation">
+      <a href="/">Home</a><a href="/projects.html">Projects</a><a href="/builders.html">Builders</a>
+      <a href="/dashboard.html" data-auth-signed-in hidden>Dashboard</a>
+      <a href="/sign-in.html" class="nav-cta" data-auth-signed-out>Sign In</a>
+      <a href="/project-create.html" class="nav-cta">Post a Project</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="bh-page-hero"><div class="container"><span class="eyebrow">YOUR BUILDERHUB PROFILE</span><h1>Make your profile<br><span>work for you.</span></h1><p>Tell the community what you do and how you want to connect.</p></div></section>
+  <section class="bh-project-section"><div class="container">
+    <div id="profileMessage" class="bh-message" role="status" hidden></div>
+    <form id="profileForm" class="bh-form-panel">
+      <div class="bh-form-grid">
+        <div class="bh-field"><label for="accountType">Account type</label><select id="accountType" name="account_type" required><option value="builder">Builder</option><option value="client">Client / Project Owner</option></select></div>
+        <div class="bh-field"><label for="displayName">Display name</label><input id="displayName" name="display_name" required minlength="2" maxlength="100"></div>
+        <div class="bh-field full"><label for="bio">About you</label><textarea id="bio" name="bio" maxlength="1200" placeholder="Describe your experience, services or project interests."></textarea></div>
+        <div class="bh-field"><label for="location">Location</label><input id="location" name="location" maxlength="120" placeholder="City, Country"></div>
+        <div class="bh-field"><label for="skills">Skills and services</label><input id="skills" name="skills" placeholder="Masonry, Carpentry, Plumbing"></div>
+        <div class="bh-field full"><label for="portfolioUrl">Portfolio link</label><input id="portfolioUrl" name="portfolio_url" type="url" maxlength="500" placeholder="https://example.com"></div>
+        <div class="bh-field full"><label for="avatarUrl">Profile image URL (optional)</label><input id="avatarUrl" name="avatar_url" type="url" maxlength="500" placeholder="https://example.com/photo.jpg"></div>
+        <div class="bh-field full"><label><input type="checkbox" name="is_public" checked> Make my builder profile visible in the public directory (applies to builder accounts).</label></div>
+      </div>
+      <button class="button button-primary" id="saveProfile" type="submit">SAVE PROFILE</button>
+    </form>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="container footer-content">
+  <div class="footer-brand"><a href="/" class="logo">Builder<span>Hub</span></a><p>Build Together. Connect Locally. Make Projects Happen.</p></div>
+  <div class="footer-links"><a href="/projects.html">Projects</a><a href="/builders.html">Builders</a><a href="/profile.html">Create Profile</a><a href="/dashboard.html">Dashboard</a></div>
+  <div class="footer-bottom"><p>&copy; <span id="currentYear">2026</span> BuilderHub. All rights reserved.</p><p>Built for connection and collaboration.</p></div>
+</div></footer>
+</body></html>
