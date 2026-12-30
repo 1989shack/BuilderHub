@@ -5,6 +5,27 @@
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
   })[c]);
+  const safeExternalUrl = (value) => {
+    try {
+      const url = new URL(String(value ?? ""));
+      if (url.protocol !== "https:" || !url.hostname || url.username || url.password) return "";
+      return url.href;
+    } catch {
+      return "";
+    }
+  };
+  const safeInternalReturnTo = (value) => {
+    const fallback = "/dashboard.html";
+    if (typeof value !== "string" || !value.trim()) return fallback;
+    try {
+      const url = new URL(value, window.location.origin);
+      if (url.origin !== window.location.origin || !url.pathname.startsWith("/") || url.pathname.startsWith("//")) return fallback;
+      return `${url.pathname}${url.search}${url.hash}`;
+    } catch {
+      return fallback;
+    }
+  };
+  window.BHMarketplaceSecurity = Object.freeze({ safeExternalUrl, safeInternalReturnTo });
   const money = (amount, currency = "USD") => {
     const symbol = currency === "LRD" ? "LRD" : "USD";
     return new Intl.NumberFormat("en-US", { style: "currency", currency: symbol, maximumFractionDigits: 0 }).format(Number(amount || 0));
@@ -60,9 +81,10 @@
   function builderCard(builder) {
     const skills = (builder.skills || []).slice(0, 4).map((skill) => `<span class="bh-chip">${esc(skill)}</span>`).join("");
     const initial = esc((builder.display_name || "B").trim().charAt(0).toUpperCase());
+    const avatarUrl = safeExternalUrl(builder.avatar_url);
     return `
       <article class="bh-builder-card">
-        <div class="bh-builder-avatar">${builder.avatar_url ? `<img src="${esc(builder.avatar_url)}" alt="">` : initial}</div>
+        <div class="bh-builder-avatar">${avatarUrl ? `<img src="${esc(avatarUrl)}" alt="">` : initial}</div>
         <h3>${esc(builder.display_name)}</h3>
         <p class="bh-builder-location">${esc(builder.location || "Location not listed")}</p>
         <p>${esc(builder.bio || "BuilderHub community member.")}</p>
@@ -231,13 +253,15 @@
     }
     try {
       const b = await api(`/api/gaihp/marketplace/builders/${encodeURIComponent(uid)}`);
+      const avatarUrl = safeExternalUrl(b.avatar_url);
+      const portfolioUrl = safeExternalUrl(b.portfolio_url);
       root.innerHTML = `
         <article class="bh-builder-profile">
-          <div class="bh-builder-avatar large">${b.avatar_url ? `<img src="${esc(b.avatar_url)}" alt="">` : esc((b.display_name || "B").charAt(0).toUpperCase())}</div>
+          <div class="bh-builder-avatar large">${avatarUrl ? `<img src="${esc(avatarUrl)}" alt="">` : esc((b.display_name || "B").charAt(0).toUpperCase())}</div>
           <h1>${esc(b.display_name)}</h1><p class="bh-builder-location">${esc(b.location || "Location not listed")}</p>
           <p>${esc(b.bio || "BuilderHub community member.")}</p>
           <h2>Skills and Services</h2><div class="bh-chip-row">${(b.skills || []).map((s) => `<span class="bh-chip">${esc(s)}</span>`).join("") || "Not listed"}</div>
-          ${b.portfolio_url ? `<p><a class="text-link" href="${esc(b.portfolio_url)}" target="_blank" rel="noopener noreferrer">VIEW PORTFOLIO ↗</a></p>` : ""}
+          ${portfolioUrl ? `<p><a class="text-link" href="${esc(portfolioUrl)}" target="_blank" rel="noopener noreferrer">VIEW PORTFOLIO ↗</a></p>` : ""}
         </article>`;
     } catch (error) {
       root.innerHTML = `<div class="bh-empty-state"><h2>Profile unavailable</h2><p>${esc(error.message)}</p></div>`;
@@ -426,7 +450,7 @@
       try {
         const email = $("signInEmail").value.trim();
         await window.BHAuth.signIn(email, $("signInPassword").value);
-        window.location.href = new URLSearchParams(window.location.search).get("returnTo") || "/dashboard.html";
+        window.location.href = safeInternalReturnTo(new URLSearchParams(window.location.search).get("returnTo"));
       } catch (error) {
         showMessage(message, error.message, "error");
       }
