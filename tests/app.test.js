@@ -3,6 +3,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { once } = require("node:events");
+const { readFileSync } = require("node:fs");
+const vm = require("node:vm");
 
 process.env.GAIHP_API_BASE_URL = "https://gaihp-staging.example";
 process.env.FIREBASE_PROJECT_ID = "shack-4649d";
@@ -25,6 +27,28 @@ test.after(async () => {
   global.fetch = originalFetch;
   server.close();
   await once(server, "close");
+});
+
+
+test("marketplace URL helpers reject unsafe external links and open redirects", () => {
+  const source = readFileSync(require.resolve("../public/js/marketplace.js"), "utf8");
+  const context = {
+    window: { location: { origin: "https://builderhub.example" } },
+    document: { addEventListener() {} },
+    URL,
+    URLSearchParams,
+    Intl
+  };
+  vm.runInNewContext(source, context);
+  const security = context.window.BHMarketplaceSecurity;
+
+  assert.equal(security.safeExternalUrl("https://portfolio.example/work"), "https://portfolio.example/work");
+  assert.equal(security.safeExternalUrl("javascript:alert(1)"), "");
+  assert.equal(security.safeExternalUrl("data:text/html,<script>alert(1)</script>"), "");
+  assert.equal(security.safeExternalUrl("https://user:pass@portfolio.example/"), "");
+  assert.equal(security.safeInternalReturnTo("/dashboard.html?tab=projects"), "/dashboard.html?tab=projects");
+  assert.equal(security.safeInternalReturnTo("https://attacker.example/"), "/dashboard.html");
+  assert.equal(security.safeInternalReturnTo("//attacker.example/"), "/dashboard.html");
 });
 
 test("health endpoint reports BuilderHub liveness", async () => {
